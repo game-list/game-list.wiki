@@ -26,3 +26,5 @@ data received are:
 }`
 
 to decode prefixes and tags it grabs the content of the variable called latestUpdates on the page : https://f95zone.to/sam/latest_alpha/
+
+Once all this is done it sends data to the GL server.
