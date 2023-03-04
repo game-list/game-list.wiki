@@ -27,4 +27,5 @@ data received are:
 
 to decode prefixes and tags it grabs the content of the variable called latestUpdates on the page : https://f95zone.to/sam/latest_alpha/
 
-Once all this is done it sends data to the GL server.
+Once all this is done it sends data to the GL server. Games data are send one by one, in return the server send back a status : created, updated or up to date.
+After page one had been parsed if at least one game had been updated then page 2 is parsed, and so on until no game gets an update.
