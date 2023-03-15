@@ -29,7 +29,9 @@ Fields are :
 
 Local storage contains more data than server storage:
 
-* ID : local games ID 
+### Games
+
+* **ID **: local games ID auto increment 
 * IDDistant : Games ID server side (int)
 * UpdateDate : Datetime of the last update (or creation date)
 * Name : game's name (string)
@@ -46,7 +48,53 @@ Local storage contains more data than server storage:
 * DateLaunched : date of the last time the game was launched (datetime)
 * RepSize : size of the directory containing the game (int)
 
+### History
 
+If you have set up a path containing the version number and you don't delete old versions. This table contains data about older versions.
+
+* **ID **: auto increment 
+* IDGames : foreign key to the games table (int)
+* Version : Version (string)
+* Path : Path to the file to be launched (string)
+* DateInstalled : Date time of the version's installation (datetime)
+* RepSize : size of the directory containing the game (int)
+
+### Archive
+
+This table stores the path to the games archives that you could have generated.
+
+* **ID **: auto increment 
+* IDGames : foreign key to the games table (int)
+* Version : Version (string)
+* Path : Path to the archive file (*.zip) (string)
+* App : name and extension of the file to ber launched.
+* DateInstalled : Date time of the version's installation (datetime)
+* RepSize : size of the directory containing the game (int)
+
+### Images
+
+this table stores the game's images, wether they have been downloaded or not.
+
+* **IDImage** : auto increment 
+* IDGames : foreign key to the games table (int)
+* Loaded : a flag to know if the file have been downloaded (bool)
+* Thumb : a flag to know if this is the image to be used as thumbnail for this game (bool)
+* Path : path to the file (string)
+
+### Tags
+
+List of tags
+
+* **TagName **: string
+* F95Zone : a flag to know if it's a tag from F95 or a user defined one
+
+### Tags_games
+
+List of tags for each game
+
+* IDGames : foreign key to the games table (int)
+* TagName : the tag (string)
+* Rating : I think this notion is useless, should be removed (int)
 
 ## Windows
 
